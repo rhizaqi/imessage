@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "backend": "node --watch index.js"
+    "dev": "node --watch index.js",
+    "build": "rm -rf dist && cp -R src dist",
+    "start": "node src/index.js"
   },
   "keywords": [],
   "type": "commonjs",
