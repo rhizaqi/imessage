@@ -6,6 +6,7 @@ const cors = require("cors");
 
 const fs = require("fs");
 const path = require("path");
+const job = require("./cron");
 
 const app = express();
 const PORT = process.env.PORT;
@@ -38,6 +39,10 @@ if (fs.existsSync(publicDir)) {
 app.listen(PORT, () => {
   connectDB();
   console.log(`IMESSAGE web app listening on port: ${PORT} ✨`);
+
+  if (process.env.NODE_ENV === "production") {
+    job.start();
+  }
 });
 
 // node --watch src/index.js
