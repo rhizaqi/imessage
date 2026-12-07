@@ -21,6 +21,10 @@ app.use(clerkMiddleware());
 //   res.send("Hello World!, iam testing imessage again");
 // });
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ ok: true });
+});
+
 // if the public directory exists, serve the static files
 // this is for the production build
 
