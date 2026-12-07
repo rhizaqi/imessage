@@ -17,9 +17,9 @@ app.use(express.json());
 app.use(cors({ origin: FRONTEND_URL, credentials: true }));
 app.use(clerkMiddleware());
 
-app.get("/", (req, res) => {
-  res.send("Hello World!, iam testing imessage again");
-});
+// app.get("/", (req, res) => {
+//   res.send("Hello World!, iam testing imessage again");
+// });
 
 // if the public directory exists, serve the static files
 // this is for the production build
