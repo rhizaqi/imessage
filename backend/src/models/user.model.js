@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema(
       required: true,
     },
     profilePict: {
-      typeo: String,
+      type: String,
       default: "",
     },
   },

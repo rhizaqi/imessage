@@ -2,6 +2,7 @@ const express = require("express");
 const connectDB = require("./lib/db.js");
 const dotenv = require("dotenv").config();
 const { clerkMiddleware } = require("@clerk/express");
+const clerkWebhook = require("./webhooks/clerk.webhook.js");
 const cors = require("cors");
 
 const fs = require("fs");
