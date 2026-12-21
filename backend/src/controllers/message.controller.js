@@ -1,15 +1,15 @@
+const User = require("../models/user.model.js");
 const Message = require("../models/message.model.js");
-const user = require("../models/user.model.js");
 
 async function getUserForSidebar(req, res, next) {
   try {
     const loggedInUserId = req.user._id;
 
-    const filteredUser = await User.find({
+    const filteredUsers = await User.find({
       _id: { $ne: loggedInUserId },
     }).select("-clerkId");
 
-    res.status(200).json(filteredUser);
+    res.status(200).json(filteredUsers);
   } catch (error) {
     console.error("Error in getUserForSidebar");
     res.status(500).json({ message: "Internal Server Error" });
@@ -30,11 +30,13 @@ async function getYourConversationsForSidebar(req, res, next) {
       //the partner is the other person on the message
       {
         $group: {
-          $cond: [
-            { $eq: ["$senderId", loggedInUserId] },
-            "$receiverId",
-            "$senderId",
-          ],
+          _id: {
+            $cond: [
+              { $eq: ["$senderId", loggedInUserId] },
+              "$receiverId",
+              "$senderId",
+            ],
+          },
         },
         lastMessageAt: { $max: "$createdAt" },
       },
@@ -53,17 +55,31 @@ async function getYourConversationsForSidebar(req, res, next) {
       },
       // pull profile out of array and make it document
       {
-        $replaceRoot: { newRoot: { $first: "user" } },
+        $replaceRoot: { newRoot: { $first: "$user" } },
       },
       // hide the private clerkId field from the result
       {
         $project: { clerkID: 0 },
       },
     ]);
+
+    res.status(200).json(conversations);
   } catch (error) {
     console.error("Error in getYourConversationsForSidebar", error.message);
     res.status(500).json({ message: "Internal Server Error" });
   }
 }
 
-module.exports = { getUserForSidebar, getYourConversationsForSidebar };
+async function getMessages(req, res, next) {
+  try {
+  } catch (error) {
+    console.error("Error in getMessages", error.message);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}
+
+module.exports = {
+  getUserForSidebar,
+  getYourConversationsForSidebar,
+  getMessages,
+};
