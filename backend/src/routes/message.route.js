@@ -2,14 +2,20 @@ const express = require("express");
 const router = express.Router();
 
 const protectRoute = require("../middleware/auth.middleware");
+const upload = require("../middleware/upload.middleware");
+
 const {
   getUserForSidebar,
   getYourConversationsForSidebar,
   getMessages,
+  sendMessages,
 } = require("../controllers/message.controller");
 
-router.get("/users", protectRoute, getUserForSidebar);
-router.get("/conversations", protectRoute, getYourConversationsForSidebar);
-router.get("/:id", protectRoute, getMessages);
+router.use(protectRoute);
+
+router.get("/users", getUserForSidebar);
+router.get("/conversations", getYourConversationsForSidebar);
+router.get("/:id", getMessages);
+router.post("/send/:id", upload, sendMessages);
 
 module.exports = router;
