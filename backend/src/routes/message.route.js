@@ -1,4 +1,8 @@
-const express = require('express')
-const router = express.Router()
+const express = require("express");
+const router = express.Router();
+const getUserForSidebar = require("../controllers/message.controller");
+const protectRoute = require("../middleware/auth.middleware");
 
-module.exports = router
+router.get("/users", protectRoute, getUserForSidebar);
+
+module.exports = router;
