@@ -1,20 +1,25 @@
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
-import "./App.css";
+import { WallpaperProvider } from "./context/WallpaperContext";
+import { ThemeProvider } from "./context/themeContext";
+import { Navigate, Route, Routes } from "react-router";
+import ChatPage from "./pages/ChatPage";
+import AuthPage from "./pages/AuthPage";
+import { useAuth } from "@clerk/react";
 
 function App() {
+  const { isSignedIn, isLoaded } = useAuth();
+
   return (
-    <div>
-      <h1>MY IMESSAGE</h1>
-      <header>
-        <Show when="signed-out">
-          <SignInButton />
-          <SignUpButton />
-        </Show>
-        <Show when="signed-in">
-          <UserButton />
-        </Show>
-      </header>
-    </div>
+    <ThemeProvider>
+      <WallpaperProvider>
+        <Routes>
+          <Route
+            path="/"
+            element={isSignedIn ? <ChatPage /> : <Navigate to={"/auth"} />}
+          />
+          <Route path="/auth" element={<AuthPage />} />
+        </Routes>
+      </WallpaperProvider>
+    </ThemeProvider>
   );
 }
 
