@@ -1,6 +1,7 @@
 const User = require("../models/user.model.js");
 const Message = require("../models/message.model.js");
 const { hasImageKitConfig, uploadChatMedia } = require("../lib/imagekit.js");
+const { getReceiverSocketId } = require("../lib/socketio.js");
 
 async function getUserForSidebar(req, res, next) {
   try {
@@ -120,10 +121,16 @@ async function sendMessages(req, res, next) {
     });
 
     await newMessage.save();
+    // todo: realtime with socket.io
+
+    const receiverSocketId = getReceiverSocketId(receiverId);
+
+    // only send message in realtime if user is online
+    if (receiverId) {
+      io.to(receiverSocketId).emit("newMessage", newMessage);
+    }
 
     res.status(201).json(newMessage);
-
-    // todo: realtime with socket.io
   } catch (error) {
     console.error("Error in sendMessages", error.message);
     res.status(500).json({ message: "Internal Server Error" });

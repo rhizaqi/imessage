@@ -4,14 +4,14 @@ const dotenv = require("dotenv").config();
 const { clerkMiddleware } = require("@clerk/express");
 const clerkWebhook = require("./webhooks/clerk.webhook.js");
 const authRoutes = require("./routes/auth.route.js");
-const messageRoutes = require("./routes/message.route.js")
+const messageRoutes = require("./routes/message.route.js");
 const cors = require("cors");
 
 const fs = require("fs");
 const path = require("path");
 const job = require("./lib/cron.js");
+const { server, app } = require("./lib/socketio.js");
 
-const app = express();
 const PORT = process.env.PORT;
 const FRONTEND_URL = process.env.FRONTEND_URL;
 
@@ -49,7 +49,7 @@ if (fs.existsSync(publicDir)) {
   });
 }
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   connectDB();
   console.log(`IMESSAGE web app listening on port: ${PORT} ✨`);
 
