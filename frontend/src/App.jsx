@@ -8,6 +8,8 @@ import { useAuth } from "@clerk/react";
 function App() {
   const { isSignedIn, isLoaded } = useAuth();
 
+  if (!isLoaded) return <p>loading...</p>; // loading componnet
+
   return (
     <ThemeProvider>
       <WallpaperProvider>
@@ -16,7 +18,10 @@ function App() {
             path="/"
             element={isSignedIn ? <ChatPage /> : <Navigate to={"/auth"} />}
           />
-          <Route path="/auth" element={<AuthPage />} />
+          <Route
+            path="/auth"
+            element={!isSignedIn ? <AuthPage /> : <Navigate to={"/chat"} />}
+          />
         </Routes>
       </WallpaperProvider>
     </ThemeProvider>

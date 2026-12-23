@@ -41,16 +41,12 @@
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-12px);
   }
 }
 
-@keyframes auth-shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
+.animate-auth-float {
+  animation: auth-float-y 4.5s ease-in-out infinite;
 }
