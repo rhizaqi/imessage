@@ -23,13 +23,14 @@ async function getYourConversationsForSidebar(req, res, next) {
     const loggedInUserId = req.user._id;
 
     const conversations = await Message.aggregate([
-      //this to keep the message that i sent or received only.
+      // Get messages sent or received by logged-in user
       {
         $match: {
           $or: [{ senderId: loggedInUserId }, { receiverId: loggedInUserId }],
         },
       },
-      //the partner is the other person on the message
+
+      // Group by conversation partner
       {
         $group: {
           _id: {
@@ -42,11 +43,13 @@ async function getYourConversationsForSidebar(req, res, next) {
           lastMessageAt: { $max: "$createdAt" },
         },
       },
-      // put the most recent conversation at top
+
+      // Sort newest conversations first
       {
         $sort: { lastMessageAt: -1 },
       },
-      // Look up each partners user profile (come back as an array)
+
+      // Get partner profile
       {
         $lookup: {
           from: "users",
@@ -55,20 +58,26 @@ async function getYourConversationsForSidebar(req, res, next) {
           as: "user",
         },
       },
-      // pull profile out of array and make it document
+
+      // Extract user document
       {
-        $replaceRoot: { newRoot: { $first: "$user" } },
+        $unwind: "$user",
       },
-      // hide the private clerkId field from the result
+
+      // Remove private Clerk ID
       {
-        $project: { clerkId: 0 },
+        $unset: "user.clerkId",
       },
     ]);
 
     res.status(200).json(conversations);
   } catch (error) {
-    console.error("Error in getYourConversationsForSidebar", error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    console.error("Error in getYourConversationsForSidebar:", error);
+
+    res.status(500).json({
+      message: "Internal Server Error",
+      error: error.message,
+    });
   }
 }
 
