@@ -39,8 +39,8 @@ async function getYourConversationsForSidebar(req, res, next) {
               "$senderId",
             ],
           },
+          lastMessageAt: { $max: "$createdAt" },
         },
-        lastMessageAt: { $max: "$createdAt" },
       },
       // put the most recent conversation at top
       {
@@ -61,7 +61,7 @@ async function getYourConversationsForSidebar(req, res, next) {
       },
       // hide the private clerkId field from the result
       {
-        $project: { clerkID: 0 },
+        $project: { clerkId: 0 },
       },
     ]);
 
