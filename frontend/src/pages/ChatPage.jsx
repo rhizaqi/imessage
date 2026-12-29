@@ -24,13 +24,18 @@ function ChatPage() {
   }, [getConversations, getUsers]);
 
   useEffect(() => {
-    if (!activeConversation) return;
+    if (!activeConversationId) return;
 
     getMessages(activeConversationId);
     subscribeToMessages(activeConversationId);
 
-    return () => unsubscribeFromMessages;
-  });
+    return () => unsubscribeFromMessages();
+  }, [
+    getMessages,
+    activeConversationId,
+    subscribeToMessages,
+    unsubscribeFromMessages,
+  ]);
 
   return (
     <div

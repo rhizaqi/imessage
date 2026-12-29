@@ -131,11 +131,11 @@ async function seedDatabase() {
   await connectDB();
 
   const result = await User.bulkWrite(
-    seedUsers.map(([clerkId, fullName, email, profilePic]) => ({
+    seedUsers.map(([clerkId, fullName, email, profilePict]) => ({
       updateOne: {
         filter: { clerkId },
         update: {
-          $set: { clerkId, fullName, email, profilePic },
+          $set: { clerkId, fullName, email, profilePict },
         },
         upsert: true,
       },
