@@ -1,4 +1,4 @@
-const KeystrokeSounds = [
+const keyStrokeSounds = [
   new Audio("/sounds/keystroke1.mp3"),
   new Audio("/sounds/keystroke2.mp3"),
   new Audio("/sounds/keystroke3.mp3"),
@@ -6,10 +6,9 @@ const KeystrokeSounds = [
 ];
 
 function useKeyboardSound() {
-  const playRandomKeystrokeSound = () => {
-    const randomSound = KeystrokeSounds(
-      Math.floor(Math.random() * KeystrokeSounds.length),
-    );
+  const playRandomKeyStrokeSound = () => {
+    const randomSound =
+      keyStrokeSounds[Math.floor(Math.random() * keyStrokeSounds.length)];
 
     randomSound.currentTime = 0;
     randomSound
@@ -17,7 +16,7 @@ function useKeyboardSound() {
       .catch((error) => console.log("Failed to play audio", error));
   };
 
-  return { playRandomKeystrokeSound };
+  return { playRandomKeyStrokeSound };
 }
 
 export default useKeyboardSound;
