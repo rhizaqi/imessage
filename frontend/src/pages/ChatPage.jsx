@@ -2,7 +2,8 @@ import { useWallpaper } from "../context/wallpaper";
 import { useChatStore } from "../store/useChatStore";
 import { useSelectedConversation } from "../hooks/useSelectedConversation";
 import { useEffect } from "react";
-import ChatSidebar from "../chat/ChatSidebar";
+import ChatSidebar from "../components/chat/ChatSidebar";
+import ChatHeader from "../components/chat/ChatHeader";
 
 function ChatPage() {
   const { frameStyle } = useWallpaper();
@@ -13,7 +14,7 @@ function ChatPage() {
     (state) => state.subscribeToMessages,
   );
   const unsubscribeFromMessages = useChatStore(
-    (state) => state.unsubscribeToMessages,
+    (state) => state.unsubscribeFromMessages,
   );
   const { activeConversation, activeConversationId, isLargeScreen } =
     useSelectedConversation();
@@ -47,7 +48,7 @@ function ChatPage() {
         <div
           className={`flex-1 flex-col overflow-hidden ${!isLargeScreen && !activeConversationId ? "hidden lg:flex" : "flex"}`}
         >
-          Chat Container
+          <ChatHeader />
         </div>
       </div>
     </div>

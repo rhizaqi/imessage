@@ -1,11 +1,11 @@
 import { UserButton } from "@clerk/react";
-import { APP_NAME, AppLogo } from "../components/appLogo";
+import { APP_NAME, AppLogo } from "../appLogo";
 import {
   getInitials,
   useSelectedConversation,
-} from "../hooks/useSelectedConversation";
-import { useAuthStore } from "../store/useAuthStore";
-import { useChatStore } from "../store/useChatStore";
+} from "../../hooks/useSelectedConversation";
+import { useAuthStore } from "../../store/useAuthStore";
+import { useChatStore } from "../../store/useChatStore";
 
 import { SearchField, Tabs } from "@heroui/react";
 import { MessageSquareIcon, UsersIcon } from "lucide-react";
@@ -17,12 +17,12 @@ function mapUserForList(user, onlineUsers) {
     id: user._id,
     name: user.fullName,
     avatarUrl: user.profilePict,
-    intials: getInitials(user.fullName),
+    initials: getInitials(user.fullName),
     isOnline: onlineUsers.includes(user._id),
     peer: {
       name: user.fullName,
       avatarUrl: user.profilePict,
-      intials: getInitials(user.fullName),
+      initials: getInitials(user.fullName),
       isOnline: onlineUsers.includes(user._id),
     },
   };
@@ -63,7 +63,7 @@ function ChatSidebar() {
     ? allUsers.filter((user) =>
         user.name.toLowerCase().includes(normalizedSearchQuery),
       )
-    : allUsers; 
+    : allUsers;
 
   return (
     <aside
