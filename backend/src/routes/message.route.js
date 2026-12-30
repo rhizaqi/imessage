@@ -16,6 +16,6 @@ router.use(protectRoute);
 router.get("/users", getUserForSidebar);
 router.get("/conversations", getYourConversationsForSidebar);
 router.get("/:id", getMessages);
-router.post("/send/:id", upload, sendMessages);
+router.post("/send/:id", upload.single("media"), sendMessages);
 
 module.exports = router;

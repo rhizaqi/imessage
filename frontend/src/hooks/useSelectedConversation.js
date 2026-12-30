@@ -3,12 +3,15 @@ import { formatMessageTime } from "../lib/utils";
 import { useChatStore } from "../store/useChatStore";
 import { useAuthStore } from "../store/useAuthStore";
 
-export function getInitials(name) {
+export function getInitials(name = "") {
+  if (!name.trim()) return "?";
+
   return name
-    .split(" ")
-    .filter(Boolean)
-    .map((namePart) => namePart[0])
-    .join("");
+    .trim()
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
 }
 
 // mapUserConversation is an adapter - it convert the raw backend shapes (a user document + an array of message documents) into clean view-model that the chat UI components expect to render.

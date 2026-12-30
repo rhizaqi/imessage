@@ -1,7 +1,7 @@
 const User = require("../models/user.model.js");
 const Message = require("../models/message.model.js");
 const { hasImageKitConfig, uploadChatMedia } = require("../lib/imagekit.js");
-const { getReceiverSocketId } = require("../lib/socketio.js");
+const { getReceiverSocketId, io } = require("../lib/socketio.js");
 
 async function getUserForSidebar(req, res, next) {
   try {
@@ -92,6 +92,8 @@ async function getMessages(req, res, next) {
         { senderId: userToChatId, receiverId: myId },
       ],
     }).sort({ createdAt: 1 });
+
+    // console.log(messages, ` all message from ${myId}`);
 
     res.status(200).json(messages);
   } catch (error) {

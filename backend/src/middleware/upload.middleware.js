@@ -16,6 +16,6 @@ const upload = multer({
 
     cb(null, true);
   },
-}).single("media");
+})
 
 module.exports = upload;

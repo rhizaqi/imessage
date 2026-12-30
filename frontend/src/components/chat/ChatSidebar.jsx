@@ -48,8 +48,8 @@ function ChatSidebar() {
 
   const normalizedSearchQuery = searchQuery.trim().toLowerCase();
 
-  const conversationUsers = conversations.map((user) =>
-    mapUserForList(user, onlineUsers),
+  const conversationUsers = conversations.map((conversation) =>
+    mapUserForList(conversation.user, onlineUsers),
   );
   const allUsers = users.map((user) => mapUserForList(user, onlineUsers));
 
