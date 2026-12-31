@@ -138,7 +138,7 @@ async function sendMessages(req, res, next) {
 
     // only send message in realtime if user is online
     if (receiverId) {
-      io.to(receiverSocketId).emit("newMessage", newMessage);
+      io.to(receiverSocketId).emit("newMessages", newMessage);
     }
 
     res.status(201).json(newMessage);

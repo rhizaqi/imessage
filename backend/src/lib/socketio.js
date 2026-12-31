@@ -21,7 +21,7 @@ io.on("connection", (socket) => {
   if (userId) userShocketMap[userId] = socket.id;
 
   // io.emit() sends event to everyone - broadcast
-  io.emit("getOnlineUser", Object.keys(userShocketMap));
+  io.emit("getOnlineUsers", Object.keys(userShocketMap));
 
   // socket.on is used to listen for events
   socket.on("disconnect", () => {

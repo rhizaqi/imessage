@@ -46,7 +46,7 @@ export const useChatStore = create(
         set({ isConversationsLoading: true });
         try {
           const res = await axiosInstance.get("/messages/conversations");
-          console.log(res.data, `get conversations`);
+          // console.log(res.data, `get conversations`);
 
           set({ conversations: res.data });
         } catch (error) {
