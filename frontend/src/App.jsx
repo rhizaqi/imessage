@@ -5,10 +5,9 @@ import ChatPage from "./pages/ChatPage";
 import AuthPage from "./pages/AuthPage";
 import { useAuth } from "@clerk/react";
 import PageLoader from "./components/PageLoader";
-import {useAuthStore} from "./store/useAuthStore"
+import { useAuthStore } from "./store/useAuthStore";
 import { useEffect } from "react";
-import {Toaster} from "react-hot-toast"
-
+import { Toaster } from "react-hot-toast";
 
 function App() {
   const { isSignedIn, isLoaded } = useAuth();
@@ -28,7 +27,7 @@ function App() {
     else clearAuth();
   }, [checkAuth, clearAuth, isLoaded, isSignedIn]);
 
-  if (!isLoaded  || (isSignedIn && isCheckingAuth)) return <PageLoader />; // loading componnet
+  if (!isLoaded || (isSignedIn && isCheckingAuth)) return <PageLoader />; // loading componnet
 
   return (
     <ThemeProvider>
@@ -43,7 +42,7 @@ function App() {
             element={!isSignedIn ? <AuthPage /> : <Navigate to={"/"} />}
           />
         </Routes>
-        <Toaster/>
+        <Toaster />
       </WallpaperProvider>
     </ThemeProvider>
   );
